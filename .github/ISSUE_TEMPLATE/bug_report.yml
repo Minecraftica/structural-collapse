@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a crash, rendering glitch, or structural collapse bug
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: mc_version
+    attributes:
+      label: Minecraft Version & Loader
+      options:
+        - "MC 1.20.1 (Forge 47.x)"
+        - "MC 1.20.1 (NeoForge 47.1.x)"
+        - "MC 1.21.1 (NeoForge 21.1.x)"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod Version
+      placeholder: "e.g. 0.1.0-beta.1"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Commands, structure size, and what happened vs. what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Installed Mods / Shaders
+      description: Paste relevant lines from latest.log and mention Embeddium/Oculus/shaderpacks if applicable.

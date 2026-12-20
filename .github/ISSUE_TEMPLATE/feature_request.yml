@@ -1,0 +1,10 @@
+name: Feature Request
+description: Suggest a structural rule, preset, or compatibility enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Feature Description & Use Case
+    validations:
+      required: true

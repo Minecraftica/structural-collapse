@@ -1,0 +1,23 @@
+name: Mod Compatibility Report
+description: Report an interaction with another mod or shaderpack
+labels: ["compatibility"]
+body:
+  - type: input
+    id: other_mod
+    attributes:
+      label: Other Mod / Shaderpack Name & Version
+      placeholder: "e.g. Valkyrien Skies 2.4.11, Create 6.0.8, Complementary Unbound"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Minecraft, Loader & Collapse Mod Version
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed Behavior & Logs
+    validations:
+      required: true
