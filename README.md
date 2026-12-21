@@ -3,7 +3,7 @@
 **Opt-in Structural Collapse, Built-In Zero-Command Console, Explorable Ruins & Blueprint Restoration for Minecraft 1.20.1 & 1.21.1**
 **可选物理结构坍塌、零指令内置控制台与勘测仪、可探索废墟与一键蓝图复原（零前置单 JAR）**
 
-[![Latest Release](https://img.shields.io/github/v/release/Minecraftica/structural-collapse?include_prereleases&label=Release)](https://github.com/Minecraftica/structural-collapse/releases)
+[![Exhibition Portal](https://img.shields.io/badge/Portal-minecraftica.github.io-1D9A5C)](https://minecraftica.github.io) [![Latest Release](https://img.shields.io/github/v/release/Minecraftica/structural-collapse?include_prereleases&label=Release)](https://github.com/Minecraftica/structural-collapse/releases)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-4c9a2a)](https://github.com/Minecraftica/structural-collapse/releases)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(No%20KFF)-0b7285)](#installation--安装方式)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-555555)](LICENSE)
