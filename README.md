@@ -14,7 +14,7 @@
 
 ## Visual Showcase · 实机画面
 
-### Built-In Zero-Command UI, Pillar X-Ray & Construction Edit Mode (`v0.1.0-beta.3` · MC 1.21.1)
+### Built-In Zero-Command UI, Pillar X-Ray & Construction Edit Mode (`v0.1.0-beta.4` · MC 1.21.1)
 
 | Smart Building Detection & Pillar X-Ray (智能单点认楼与承重柱透视) | Construction Edit Mode & Damaged Pillars (施工编辑模式与绿/黄/红受损柱) | Simplified Quick Presets & Collapsible Advanced Tuning (三档快捷卡与折叠高级调参) |
 | :---: | :---: | :---: |
@@ -31,11 +31,14 @@
 ## Key Features · 核心特性
 
 - **Zero Dependencies (零前置单 JAR)**: Built on `javafml` with relocated internals — drop the single JAR into `mods/`. **No Kotlin for Forge required.**
-- **Major Player-UX Overhaul (`NEW in v0.1.0-beta.3` · 易用性全面跃升)**:
+- **Spotless Rubble Reset & Unified Zone Rules `beta.5` HUD (`NEW in v0.1.0-beta.4` · 复位残块清零与统一编辑 HUD)**:
+  - **Zero-Residue Blueprint Restore**: Fixed edge cases where connected blocks (such as iron bars, glass panes, walls, and fences) mutated their neighbor connection properties during demolition and survived `/collapse reset`; reset now cleans neighbor-mutated rubble cleanly by block identity while keeping player-placed chests and replacement blocks 100% protected.
+  - **Unified Edit HUD & Coordinate-Card Clearance**: Automatically merges into **`Spatial Zone Rules Engine v0.1.0-beta.5`**'s unified Amber Edit Mode banner when both are installed (zero duplicate stacked banners), gracefully falls back on standalone or older Zone Rules installs, avoids top-left coordinate overlays, and respects F1 HUD hiding.
+- **Major Player-UX Overhaul (易用性全面跃升)**:
   - **Smart Single-Click Building Detection (`智能单点认楼` — Default Surveyor Mode)**: Right-click any block on a building to auto-detect its tight 3D footprint and load-bearing pillars in a bright cyan preview; right-click again inside the preview to enroll in 1 click, or press **Shift+Left-click air** to toggle back to classic **A..B** manual box selection.
   - **Aim-Target Auto-Focus & 1-Click Ruin Quick-Rewind**: Opening the Console automatically focuses the building you're aiming at and the zone you're standing in; **Shift+Left-click** while aiming at a ruined building (or press the Quick Rewind keybind) restores it instantly without opening the modal!
   - **3D Load-Bearing Pillar X-Ray & Live Stress Colors**: Holding the Surveyor reveals each standing building's load-bearing pillars color-coded live by remaining integrity (**Emerald ≥75% · Amber 35–74% · Crimson <35%**).
-  - **Construction Edit Mode (`施工编辑模式` — Swap Pillars Without Collapsing!)**: Toggle Edit Mode on any collapse zone (`/collapse zone edit <id> toggle` or Console button) — or inherit it automatically from **`Spatial Zone Rules Engine v0.1.0-beta.4`** — to pause collapse & placement locks while remodeling. Exiting Edit Mode automatically rescans connected standing blocks to refresh blueprints and pillars!
+  - **Construction Edit Mode (`施工编辑模式` — Swap Pillars Without Collapsing!)**: Toggle Edit Mode on any collapse zone (`/collapse zone edit <id> toggle` or Console button) — or inherit it automatically from **`Spatial Zone Rules Engine v0.1.0-beta.5`** — to pause collapse & placement locks while remodeling. Exiting Edit Mode automatically rescans connected standing blocks to refresh blueprints and pillars!
   - **Hand-Break Auto-Discovery & Container/Chest Protection**: Breaking structural blocks by hand inside a collapse zone now auto-discovers buildings just like explosions (while ignoring grass/dirt/flowers cleanly). Chests, furnaces, barrels, beds, and signs (`BlockEntity`) are safely skipped so player loot is **100% preserved** across collapse and restoration!
   - **Streamlined Console + Unsaved Draft Guard + 100% Bilingual Feedback**: Zones tab leads with 3 instant preset cards (**Scripted Cinema 0.0 / Balanced Hybrid 0.5 / Full Shatter 1.0**) + the Hero Physics Spectrum slider, folding 15 advanced parameters behind an expandable drawer; unsaved edits show a crisp `*` guard with confirmation on discard; all 183 server & client messages are localized in English & Chinese.
 - **Strict Opt-In & Safe by Default (严格按需启用)**: Nothing collapses unexpectedly in your survival world until you enroll a building or define a collapse physics zone.
@@ -104,14 +107,14 @@
 
 ---
 
-## Verified Compatibility Matrix (`v0.1.0-beta.3`)
+## Verified Compatibility Matrix (`v0.1.0-beta.4`)
 
-> **Paired Release Notice**: Pair with **`Spatial Zone Rules Engine v0.1.0-beta.4`** for live cross-mod Construction Edit Mode pausing, L0 safe-haven protection, and dynamic gravity coupling!
+> **Physics Trilogy Paired Release**: Pair with **`Spatial Zone Rules Engine v0.1.0-beta.5`** and **`Spatial Gravity Fields Engine v0.1.0-beta.1`** for unified Edit Mode HUD banners, L0 safe-haven protection, and dynamic gravity coupling!
 
 | Target | Loader & Java | Verified Scope |
 | :--- | :--- | :--- |
-| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server (`8/8`) + **17-mod server co-load (`10/10`)** (`Valkyrien Skies 2.4.11`, `Create 6.0.8`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `Corpse`, `Curios`, **`minecraftica_zone_rules 0.1.0-beta.4`**) |
-| **MC 1.21.1** | NeoForge `21.1.172` (Java 21) | Standalone server (`8/8`) + **L5 Built-In UI, Pillar X-Ray & Edit Mode Visual QA (9 screenshots, Scale 2 & compact Scale 3 `427×240`)** |
+| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server (`8/8`, incl. `neighborRubbleReset`) + **17-mod server co-load (`10/10`)** (`Valkyrien Skies 2.4.11`, `Create 6.0.8`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `Corpse`, `Curios`, **`minecraftica_zone_rules 0.1.0-beta.5`**) |
+| **MC 1.21.1** | NeoForge `21.1.172` (Java 21) | Standalone server (`8/8`, incl. `neighborRubbleReset`) + **L5 Built-In UI, Pillar X-Ray & Edit Mode Visual QA (9 screenshots, Scale 2 & compact Scale 3 `427×240`)** |
 
 *Note: Active external shaderpack ZIP rendering under Oculus and standalone NeoForge 47.1.x runs are community-testing beta targets — please report any findings in [Issues](https://github.com/Minecraftica/structural-collapse/issues).*
 

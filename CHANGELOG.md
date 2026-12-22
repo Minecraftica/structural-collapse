@@ -1,5 +1,21 @@
 # Changelog
 
+## `v0.1.0-beta.4` (2026-12-22)
+
+Physics Trilogy polish & unification release synchronized with **`Spatial Zone Rules Engine v0.1.0-beta.5`** across **MC 1.20.1** and **MC 1.21.1**.
+
+### Highlights / 更新亮点
+- **Zero-Residue Blueprint Rubble Cleanup (`neighborRubbleReset` · 复位残块彻底清零)**:
+  - Fixed an edge case where neighbor-connected rubble blocks (such as `iron_bars`, glass panes, walls, and fences) whose blockstate connection flags mutated during collapse survived `/collapse reset`.
+  - Reset now matches expected rubble by block identity while preserving player-placed replacement blocks and `BlockEntity` containers/inventories 100% untouched.
+- **Unified Edit HUD Deduplication, Coordinate-Card Avoidance & F1 Suppression**:
+  - Added an optional reflective bridge into **`Spatial Zone Rules Engine v0.1.0-beta.5`** (`isUnifiedEditHudActive` / `activeEditHudBottomY`) to suppress duplicate Amber Edit Mode banners when standing inside a Zone Rules edit volume, with safe fallback when Zone Rules is absent or older.
+  - Surveyor & Edit Mode HUD pills now respect the top-left `192×40` coordinate-card safe zone, stack cleanly below Zone Rules banners, and hide cleanly when pressing **F1** (`hideGui`).
+- **Verification**:
+  - Passed 26 Java 17 core suites, 8/8 standalone JAR audits (0 Kotlin ABI leaks), 8/8 standalone FML server smokes on BOTH `1.20.1` and `1.21.1` (both asserting `neighborRubbleReset: true` with connected iron bars cleared and replacement blocks/chests preserved), and 10/10 `MC 1.20.1` **17-mod co-load smoke** paired with **`minecraftica_zone_rules 0.1.0-beta.5`**.
+
+---
+
 ## `v0.1.0-beta.3` (2026-12-22)
 
 Major usability, builder-workflow, and visual feedback upgrade across **MC 1.20.1** and **MC 1.21.1**.
