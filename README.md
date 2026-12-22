@@ -14,11 +14,11 @@
 
 ## Visual Showcase · 实机画面
 
-### Built-In Zero-Command UI & Surveyor Tool (`v0.1.0-beta.2` · MC 1.21.1)
+### Built-In Zero-Command UI, Pillar X-Ray & Construction Edit Mode (`v0.1.0-beta.3` · MC 1.21.1)
 
-| Collapse Surveyor & 2D Projected HUD Pills (勘测仪选区与 1:1 投影铭牌) | Structures & One-Click Demos Console (建筑登记与示例演示控制台) | Zones & Hero Physics Spectrum Tuning (区域物理光谱与精细调参) |
+| Smart Building Detection & Pillar X-Ray (智能单点认楼与承重柱透视) | Construction Edit Mode & Damaged Pillars (施工编辑模式与绿/黄/红受损柱) | Simplified Quick Presets & Collapsible Advanced Tuning (三档快捷卡与折叠高级调参) |
 | :---: | :---: | :---: |
-| ![Surveyor HUD](media/surveyor-hud-wireframes.png) | ![Structures Console](media/console-structures.png) | ![Physics Spectrum](media/console-physics-spectrum.png) |
+| ![Surveyor HUD](media/surveyor-hud-wireframes.png) | ![Edit Mode & Pillar Stress](media/edit-mode-damaged-pillars.png) | ![Physics Spectrum](media/console-physics-spectrum.png) |
 
 ### Live Collapse Physics (`MC 1.20.1` · 24-Mod Co-Load with Embeddium, Oculus, VS2, Create 6 & Spatial Zone Rules)
 
@@ -31,11 +31,13 @@
 ## Key Features · 核心特性
 
 - **Zero Dependencies (零前置单 JAR)**: Built on `javafml` with relocated internals — drop the single JAR into `mods/`. **No Kotlin for Forge required.**
-- **Zero-Command In-Game Closed Loop (`NEW in v0.1.0-beta.2` · 零指令玩家闭环)**:
-  - **Collapse Surveyor (`minecraftica_collapse:collapse_surveyor`)**: Found in Creative *Tools & Utilities* / *Operator Utilities*. Left-click a block to set Corner A (block break cancelled), Right-click to set Corner B, and **Shift+Right-click** (or air Right-click) to open the native **Structural Collapse Console**.
-  - **3-Tab Obsidian Precision Console**: Spawn built-in showcase structures (`Tower`, `Apartment`, `Viaduct`), enroll/unenroll A..B selections, sever pillars, trigger collapses, restore original blueprints, tune physics zones on the **Hero Physics Spectrum** (`0.0` Scripted Cinema ↔ `1.0` Full Physics Shatter), and follow the built-in 4-step Quick-Start Guide.
-  - **3D Wireframes + Pixel-Snapped HUD Callout Pills**: Crisp 1:1 projected Obsidian badges with color-coded left accent bars and automatic 2D overlap separation — Oculus shadow-pass safe and automatically hidden during live collapses and modal screens.
-  - **Mods List Config & Keybindings**: Open local display settings directly from the Forge/NeoForge Mods list or assign custom keybinds (`Open Console`, `Cycle 3D Preview`).
+- **Major Player-UX Overhaul (`NEW in v0.1.0-beta.3` · 易用性全面跃升)**:
+  - **Smart Single-Click Building Detection (`智能单点认楼` — Default Surveyor Mode)**: Right-click any block on a building to auto-detect its tight 3D footprint and load-bearing pillars in a bright cyan preview; right-click again inside the preview to enroll in 1 click, or press **Shift+Left-click air** to toggle back to classic **A..B** manual box selection.
+  - **Aim-Target Auto-Focus & 1-Click Ruin Quick-Rewind**: Opening the Console automatically focuses the building you're aiming at and the zone you're standing in; **Shift+Left-click** while aiming at a ruined building (or press the Quick Rewind keybind) restores it instantly without opening the modal!
+  - **3D Load-Bearing Pillar X-Ray & Live Stress Colors**: Holding the Surveyor reveals each standing building's load-bearing pillars color-coded live by remaining integrity (**Emerald ≥75% · Amber 35–74% · Crimson <35%**).
+  - **Construction Edit Mode (`施工编辑模式` — Swap Pillars Without Collapsing!)**: Toggle Edit Mode on any collapse zone (`/collapse zone edit <id> toggle` or Console button) — or inherit it automatically from **`Spatial Zone Rules Engine v0.1.0-beta.4`** — to pause collapse & placement locks while remodeling. Exiting Edit Mode automatically rescans connected standing blocks to refresh blueprints and pillars!
+  - **Hand-Break Auto-Discovery & Container/Chest Protection**: Breaking structural blocks by hand inside a collapse zone now auto-discovers buildings just like explosions (while ignoring grass/dirt/flowers cleanly). Chests, furnaces, barrels, beds, and signs (`BlockEntity`) are safely skipped so player loot is **100% preserved** across collapse and restoration!
+  - **Streamlined Console + Unsaved Draft Guard + 100% Bilingual Feedback**: Zones tab leads with 3 instant preset cards (**Scripted Cinema 0.0 / Balanced Hybrid 0.5 / Full Shatter 1.0**) + the Hero Physics Spectrum slider, folding 15 advanced parameters behind an expandable drawer; unsaved edits show a crisp `*` guard with confirmation on discard; all 183 server & client messages are localized in English & Chinese.
 - **Strict Opt-In & Safe by Default (严格按需启用)**: Nothing collapses unexpectedly in your survival world until you enroll a building or define a collapse physics zone.
 - **Structural Support & Failure Solver (结构承重与力学求解)**:
   - 6-neighbor connectivity analysis & asymmetric support/cantilever tipping moment
@@ -66,9 +68,9 @@
 
 ### Option A: Zero-Command In-Game UI (Recommended · 推荐零指令操作)
 1. Grab **Collapse Surveyor (`结构坍塌勘测仪`)** from the Creative *Tools & Utilities* tab (requires OP level 2 for server mutations).
-2. **Shift+Right-click** (or right-click air) to open the **Structural Collapse Console**, then click **`+ 示例高塔` / `+ 示例公寓` / `+ 示例高架桥`** to spawn a ready-to-test building in front of you.
-3. Or Left-click Corner A & Right-click Corner B on any building you built, then click **Enroll Selection (`登记选区建筑`)**.
-4. Break load-bearing columns, detonate TNT, or click **Sever Pillar (`切断承重柱`)** — and click **Restore (`复原选中建筑`)** anytime to reset pixel-for-pixel!
+2. **Smart Single-Click Enroll**: Right-click any building block to preview its auto-detected bounds & pillars, then right-click again to enroll (`Shift+Left-click` air switches to classic A..B box selection).
+3. **Shift+Right-click** (or right-click air) to open the **Structural Collapse Console** — spawn showcase buildings (`+ 示例高塔 / 公寓 / 高架桥`), create a 64m collapse zone, pick from 3 instant physics cards, or toggle **Edit Mode (`编辑模式`)** to swap pillars freely without collapsing.
+4. Break load-bearing columns, detonate TNT, or click **Sever Pillar (`切断承重柱`)** — then aim at the ruins and press **Shift+Left-click** (or click **Restore**) anytime to rewind pixel-for-pixel with all chests/items untouched!
 
 ### Option B: Server Commands (OP Level 2 · 服务端指令)
 
@@ -102,12 +104,14 @@
 
 ---
 
-## Verified Compatibility Matrix (`v0.1.0-beta.2`)
+## Verified Compatibility Matrix (`v0.1.0-beta.3`)
+
+> **Paired Release Notice**: Pair with **`Spatial Zone Rules Engine v0.1.0-beta.4`** for live cross-mod Construction Edit Mode pausing, L0 safe-haven protection, and dynamic gravity coupling!
 
 | Target | Loader & Java | Verified Scope |
 | :--- | :--- | :--- |
-| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server + client + **17-mod server & 24-mod client compat** (`Embeddium 0.3.31`, `Oculus 1.8.0`, `Valkyrien Skies 2.4.11`, `Create 6.0.8`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `Corpse`, `Curios`, `minecraftica_zone_rules 0.1.0-beta.2`) |
-| **MC 1.21.1** | NeoForge `21.1.172` (Java 21) | Standalone server + live graphical client + **L5 Built-In UI Visual QA (Scale 2 & compact Scale 3 `427×240`)** |
+| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server (`8/8`) + **17-mod server co-load (`10/10`)** (`Valkyrien Skies 2.4.11`, `Create 6.0.8`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `Corpse`, `Curios`, **`minecraftica_zone_rules 0.1.0-beta.4`**) |
+| **MC 1.21.1** | NeoForge `21.1.172` (Java 21) | Standalone server (`8/8`) + **L5 Built-In UI, Pillar X-Ray & Edit Mode Visual QA (9 screenshots, Scale 2 & compact Scale 3 `427×240`)** |
 
 *Note: Active external shaderpack ZIP rendering under Oculus and standalone NeoForge 47.1.x runs are community-testing beta targets — please report any findings in [Issues](https://github.com/Minecraftica/structural-collapse/issues).*
 

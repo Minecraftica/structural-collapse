@@ -1,5 +1,32 @@
 # Changelog
 
+## `v0.1.0-beta.3` (2026-12-22)
+
+Major usability, builder-workflow, and visual feedback upgrade across **MC 1.20.1** and **MC 1.21.1**.
+
+### Highlights / 更新亮点
+- **Hand-Break Auto-Discovery & BlockEntity Loot Safety (防坑与容器保护)**:
+  - Hand-mining structural blocks inside a collapse zone now automatically discovers & snapshots buildings before the block breaks (matching explosion discovery), while filtering out natural terrain, grass, and flowers so players never see false error spam.
+  - Buildings containing chests, furnaces, barrels, beds, or signs (`BlockEntity`) are no longer silently rejected: container blocks are cleanly skipped during enrollment, collapse, and blueprint restoration so **100% of player items remain untouched**.
+  - Genuine discovery rejections now display clear, rate-limited bilingual ActionBar explanations.
+- **Construction Edit Mode (`施工编辑模式` — 换柱不倒 + 退出自动刷新蓝图)**:
+  - Added per-zone Edit Mode (`/collapse zone edit <id> <on|off|toggle>` + Console toggle) and automatic optional soft-bridge integration with **`Spatial Zone Rules Engine v0.1.0-beta.4`** (`isEditModeAt`).
+  - While Edit Mode is active, collapse evaluation, auto-discovery, placement restrictions, and piston locks are cleanly paused so players can swap pillars and remodel freely.
+  - Exiting Edit Mode automatically rescans connected standing blocks to refresh blueprints & load-bearing pillars while preserving sample landing modes and ignoring disconnected neighboring structures.
+- **Surveyor Overhaul — Smart Single-Click Detection, Aim-Target & Quick Rewind (勘测仪质变)**:
+  - **Smart Single-Click Detection (`智能单点认楼`, default mode)**: Right-click any structural block to highlight the auto-detected building bounds & pillar count in bright cyan; right-click again within 15s to confirm enrollment, or press `Shift+Left-click` air to switch back to classic `A..B` box selection.
+  - **Aim-Target & Instant Rewind**: Opening the Console pre-selects the aimed structure & current zone; `Shift+Left-click` aiming at a ruin (or pressing the new Quick Rewind keybind) immediately restores it without opening the Console.
+- **3D Load-Bearing Pillar X-Ray & Live Stress Colors (承重柱透视与受力变色)**:
+  - Holding the Surveyor displays standing load-bearing pillar boxes color-coded live by remaining integrity (**Emerald ≥75% · Amber 35–74% · Crimson <35%**), alongside Construction Amber Edit Mode wireframes and a top-center HUD status pill.
+- **Streamlined Console, Unsaved Draft Guard & 100% Bilingual Feedback**:
+  - Zones tab now features **3 instant preset cards** (`Scripted Cinema 0.0` / `Balanced Hybrid 0.5` / `Full Shatter 1.0`) + the Hero Physics Spectrum slider, with 15 fine-grained parameters tucked into a clean collapsible drawer (`1/8` centered pagination).
+  - Unsaved parameter edits show a high-contrast white + amber `*` Apply button and confirmation guard (canceling cleanly restores selector state); active slider dragging/text entry defers background refreshes.
+  - Added per-player 500ms sync rate-limiting and server-side zone/structure caps; 100% of server feedback is now localized across **183 matching `en_us` / `zh_cn` keys**.
+- **Verification**:
+  - Passed 8/8 standalone JAR audits, 8/8 FML server smoke checks on BOTH `1.20.1` and `1.21.1` (including chest-with-7-diamonds preservation across collapse & reset), 10/10 `MC 1.20.1` 17-mod co-load checks with **`minecraftica_zone_rules 0.1.0-beta.4`**, and 9-screenshot `MC 1.21.1` independent blind visual QA (`PASS`).
+
+---
+
 ## `v0.1.0-beta.2` (2026-12-20)
 
 Major player-experience update introducing a **complete zero-command in-game UI & interaction closed loop** across **MC 1.20.1** and **MC 1.21.1**.
